@@ -75,9 +75,11 @@ footer p{margin:0}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:22px;max-width:760px}
 .duo figcaption{margin-top:10px;font-weight:700}
 .duo figure{margin:0}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px;margin-top:22px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 26px;margin-top:22px;max-width:760px}
 .gal figure{margin:0}
-.gal video{height:260px;object-fit:contain;background:#fff}
+.gal .frame{background:#fff}
+.gal video{height:340px;object-fit:contain;background:#fff}
+@media (max-width:760px){.gal video{height:240px}}
 .gal figcaption{margin-top:10px;font-weight:700}
 </style>
 </head>
@@ -184,6 +186,7 @@ footer p{margin:0}
         <figure><div class="frame"><video src="media/anim-goblin.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Анимация: Гоблин"></video></div><figcaption>Гоблин</figcaption></figure>
         <figure><div class="frame"><video src="media/anim-hooded.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Анимация: Капюшончик"></video></div><figcaption>Капюшончик</figcaption></figure>
         <figure><div class="frame"><video src="media/anim-redhead.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Анимация: Рыжик"></video></div><figcaption>Рыжик</figcaption></figure>
+        <figure><div class="frame"><video src="media/anim-boy.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Анимация: Мальчик"></video></div><figcaption>Мальчик</figcaption></figure>
       </div>
     </div>
   </article>
@@ -199,6 +202,16 @@ footer p{margin:0}
         <li><b>Время:</b> V1 делал больше недели, монету около часа.</li>
         <li><b>Приём:</b> лёгкие хроматические искажения по краям кадра.</li>
       </ul>
+    </div>
+  </article>
+
+  <article class="work">
+    <div class="frame"><img src="media/v2-pose.jpg" alt="Рендер: красный робот V2 с крыльями и оружием на руке, поза из анимации" loading="lazy"></div>
+    <div>
+      <span class="pill">В работе</span><span class="pill">Blender</span>
+      <h3>V2: анимация перезарядки</h3>
+      <p>Сейчас я делаю анимацию перезарядки оружия V2. По лору игры оружие у него встроено в руку и работает как дробовик, поэтому начал именно с него. Это кадр-поза из анимации, fan art по ULTRAKILL.</p>
+      <p class="note">Модель V2, позу и свет сделал в Blender. Анимация ещё не закончена.</p>
     </div>
   </article>
 
