@@ -72,6 +72,9 @@ footer p{margin:0}
   .work.flip .frame{order:0}
 }
 .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:22px}
+.scenes{display:grid;grid-template-columns:1fr;gap:34px;margin-top:22px;max-width:920px}
+.scenes figure{margin:0}
+.scenes figcaption{margin-top:10px;font-weight:700}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:22px;max-width:760px}
 .duo figcaption{margin-top:10px;font-weight:700}
 .duo figure{margin:0}
@@ -81,6 +84,11 @@ footer p{margin:0}
 .gal video{height:340px;object-fit:contain;background:#fff}
 @media (max-width:760px){.gal video{height:240px}}
 .gal figcaption{margin-top:10px;font-weight:700}
+.frame img,.frame video:not([controls]){cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,10,25,.94);cursor:zoom-out}
+.lb.on{display:flex}
+.lb img,.lb video{max-width:100%;max-height:100%;border-radius:10px;cursor:default}
+.lb img{cursor:zoom-out}
 </style>
 </head>
 <body>
@@ -191,6 +199,18 @@ footer p{margin:0}
     </div>
   </article>
 
+  <article class="work wide">
+    <div>
+      <span class="pill">Командный проект</span><span class="pill">Blender</span>
+      <h3>Сцены для Legend of Gerald</h3>
+      <p>Две сцены, которые я собрал и отрендерил в Blender для игры.</p>
+      <div class="scenes">
+        <figure><div class="frame"><video src="media/menu.mp4" poster="media/menu.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Главное меню: рыцарь отдыхает под деревом на закате, летят птицы"></video></div><figcaption>Главное меню: рыцарь под деревом на закате. Эта сцена в игре.</figcaption></figure>
+        <figure><div class="frame"><video src="media/fountain.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Фонтан со статуей и светящейся зелёной водой"></video></div><figcaption>Фонтан со статуей. В финальную версию игры он не вошёл.</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
   <article class="work flip">
     <div class="frame"><img src="media/hero.jpg" alt="Рендер: робот V1 с крыльями ловит золотую монету на красном фоне" loading="lazy"></div>
     <div>
@@ -276,6 +296,53 @@ if (GAME_URL) {
   document.getElementById("game-link").href = GAME_URL;
   document.getElementById("game-dl").hidden = false;
 }
+</script>
+<script>
+/* Клик по картинке или видео без кнопок открывает его на весь экран; закрыть: клик, Esc */
+(function () {
+  var lb = document.createElement("div");
+  lb.className = "lb";
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-label", "Просмотр на весь экран");
+  document.body.appendChild(lb);
+  function close() {
+    lb.classList.remove("on");
+    lb.innerHTML = "";
+    if (document.fullscreenElement && document.exitFullscreen) { document.exitFullscreen(); }
+  }
+  function open(el) {
+    var m;
+    if (el.tagName === "IMG") {
+      m = document.createElement("img");
+      m.src = el.currentSrc || el.src;
+      m.alt = el.alt;
+    } else {
+      m = document.createElement("video");
+      m.src = el.currentSrc || el.src;
+      m.controls = true; m.autoplay = true; m.loop = true; m.muted = true; m.playsInline = true;
+    }
+    lb.innerHTML = "";
+    lb.appendChild(m);
+    lb.classList.add("on");
+    if (lb.requestFullscreen) { lb.requestFullscreen().catch(function () {}); }
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (lb.classList.contains("on")) {
+      if (t === lb || t.tagName === "IMG") { close(); }
+      return;
+    }
+    if (t.closest && t.closest(".frame")) {
+      if (t.tagName === "IMG" || (t.tagName === "VIDEO" && !t.hasAttribute("controls"))) { open(t); }
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lb.classList.contains("on")) { close(); }
+  });
+  document.addEventListener("fullscreenchange", function () {
+    if (!document.fullscreenElement && lb.classList.contains("on")) { close(); }
+  });
+})();
 </script>
 </body>
 </html>
