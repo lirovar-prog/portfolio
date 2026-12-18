@@ -72,9 +72,6 @@ footer p{margin:0}
   .work.flip .frame{order:0}
 }
 .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:22px}
-.scenes{display:grid;grid-template-columns:1fr;gap:34px;margin-top:22px;max-width:920px}
-.scenes figure{margin:0}
-.scenes figcaption{margin-top:10px;font-weight:700}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:22px;max-width:760px}
 .duo figcaption{margin-top:10px;font-weight:700}
 .duo figure{margin:0}
@@ -84,6 +81,9 @@ footer p{margin:0}
 .gal video{height:340px;object-fit:contain;background:#fff}
 @media (max-width:760px){.gal video{height:240px}}
 .gal figcaption{margin-top:10px;font-weight:700}
+.scenes{display:grid;grid-template-columns:1fr;gap:34px;margin-top:22px;max-width:920px}
+.scenes figure{margin:0}
+.scenes figcaption{margin-top:10px;font-weight:700}
 .frame img,.frame video:not([controls]){cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,10,25,.94);cursor:zoom-out}
 .lb.on{display:flex}
@@ -232,6 +232,15 @@ footer p{margin:0}
       <h3>V2: анимация перезарядки</h3>
       <p>Сейчас я делаю анимацию перезарядки оружия V2. По лору игры оружие у него встроено в руку и работает как дробовик, поэтому начал именно с него. Это кадр-поза из анимации, fan art по ULTRAKILL.</p>
       <p class="note">Модель V2, позу и свет сделал в Blender. Анимация ещё не закончена.</p>
+    </div>
+  </article>
+
+  <article class="work flip">
+    <div class="frame"><video src="media/v2-shot.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Анимация выстрела V2: красный робот с крыльями"></video></div>
+    <div>
+      <span class="pill">Личный проект</span><span class="pill">Анимация</span>
+      <h3>V2: анимация выстрела</h3>
+      <p>Короткая анимация выстрела V2: три секунды, 71 кадр, 24 кадра в секунду, Full HD. Fan art по ULTRAKILL, сделано в Blender.</p>
     </div>
   </article>
 
